@@ -1,0 +1,317 @@
+﻿@model Auto_shop_site.Controllers.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Профиль";
+}
+
+@{
+    Layout = "_Layout";
+}
+
+<div class="profile-container">
+    <div class="profile-header">
+        <h1 class="profile-title">👤 Профиль пользователя</h1>
+        <div class="profile-actions">
+            <a href="@Url.Action("Edit")" class="btn btn-primary">
+                <span class="btn-icon">✏️</span>
+                Редактировать
+            </a>
+            <a href="@Url.Action("ChangePassword")" class="btn btn-secondary">
+                <span class="btn-icon">🔒</span>
+                Сменить пароль
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            <span class="alert-icon">✅</span>
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-error">
+            <span class="alert-icon">❌</span>
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="profile-content">
+        <div class="profile-card">
+            <div class="profile-info">
+                <div class="info-group">
+                    <label class="info-label">📧 Email:</label>
+                    <span class="info-value">@Model.Email</span>
+                </div>
+                
+                <div class="info-group">
+                    <label class="info-label">📞 Телефон:</label>
+                    <span class="info-value">@Model.Phone</span>
+                </div>
+                
+                <div class="info-group">
+                    <label class="info-label">👤 ФИО:</label>
+                    <span class="info-value">@Model.FullName</span>
+                </div>
+                
+                <div class="info-group">
+                    <label class="info-label">🏙️ Город:</label>
+                    <span class="info-value">@Model.City</span>
+                </div>
+                
+                <div class="info-group">
+                    <label class="info-label">📅 Дата регистрации:</label>
+                    <span class="info-value">@Model.CreatedAt.ToString("dd.MM.yyyy")</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Дополнительные блоки профиля -->
+        
+            
+            
+            
+            
+       
+    </div>
+</div>
+
+<style>
+    .profile-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .profile-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .profile-title {
+        color: #2c3e50;
+        margin: 0;
+        font-size: 2rem;
+        font-weight: 600;
+    }
+
+    .profile-actions {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+        transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background-color: #545b62;
+        transform: translateY(-2px);
+    }
+
+    .btn-icon {
+        margin-right: 8px;
+        font-size: 1.1em;
+    }
+
+    .alert {
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+    }
+
+    .alert-error {
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+        color: #721c24;
+    }
+
+    .alert-icon {
+        font-size: 1.2em;
+    }
+
+    .profile-content {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .profile-card {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e9ecef;
+    }
+
+    .profile-info {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .info-group {
+        display: flex;
+        align-items: center;
+        padding: 15px 0;
+        border-bottom: 1px solid #f8f9fa;
+    }
+
+    .info-group:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #495057;
+        min-width: 200px;
+        font-size: 1.1em;
+    }
+
+    .info-value {
+        color: #2c3e50;
+        font-size: 1.1em;
+        font-weight: 500;
+    }
+
+    .profile-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e9ecef;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .stat-icon {
+        font-size: 2.5em;
+        opacity: 0.8;
+    }
+
+    .stat-content {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #007bff;
+        line-height: 1;
+    }
+
+    .stat-label {
+        color: #6c757d;
+        font-size: 0.9em;
+        margin-top: 5px;
+    }
+
+    /* Адаптивность */
+    @@media (max-width: 768px) {
+        .profile-container {
+            padding: 15px;
+        }
+
+        .profile-header {
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .profile-actions {
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .btn {
+            justify-content: center;
+        }
+
+        .info-group {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+        }
+
+        .info-label {
+            min-width: auto;
+        }
+
+        .profile-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .stat-card {
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+            gap: 15px;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .profile-title {
+            font-size: 1.5rem;
+        }
+
+        .profile-card {
+            padding: 20px;
+        }
+
+        .info-label, .info-value {
+            font-size: 1em;
+        }
+    }
+</style>

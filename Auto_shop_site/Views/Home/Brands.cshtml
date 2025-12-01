@@ -1,0 +1,200 @@
+﻿@model List<Brand>
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Марки автомобилей";
+}
+
+<link rel="stylesheet" href="~/css/brands.css" asp-append-version="true"/>
+
+<!-- Hero Section -->
+<section class="brands-hero">
+    <div class="container">
+        <h1>Марки автомобилей</h1>
+        <p>Выберите марку и найдите свой идеальный автомобиль</p>
+
+        <!-- Поиск по маркам -->
+        <div class="search-box">
+            <input type="text" id="brandSearch" placeholder="Поиск марки автомобиля..." class="search-input">
+            <button class="search-btn">🔍</button>
+        </div>
+    </div>
+</section>
+
+<!-- Фильтры -->
+<section class="filters-section">
+    <div class="container">
+        <div class="filters">
+            <div class="filter-group">
+                <label>Страна производитель:</label>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-country="all">Все</button>
+                    <button class="filter-btn" data-country="germany">🇩🇪 Германия</button>
+                    <button class="filter-btn" data-country="japan">🇯🇵 Япония</button>
+                    <button class="filter-btn" data-country="korea">🇰🇷 Корея</button>
+                    <button class="filter-btn" data-country="usa">🇺🇸 США</button>
+                    <button class="filter-btn" data-country="france">🇫🇷 Франция</button>
+                    <button class="filter-btn" data-country="italy">🇮🇹 Италия</button>
+                    <button class="filter-btn" data-country="russia">🇷🇺 Россия</button>
+                    <button class="filter-btn" data-country="china">🇨🇳 Китай</button>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>Класс автомобилей:</label>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-class="all">Все</button>
+                    <button class="filter-btn" data-class="economy">🚗 Эконом</button>
+                    <button class="filter-btn" data-class="business">🚙 Бизнес</button>
+                    <button class="filter-btn" data-class="premium">🏎️ Премиум</button>
+                    <button class="filter-btn" data-class="suv">🚙 Внедорожники</button>
+                    <button class="filter-btn" data-class="sport">⚡ Спорт</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Сетка марок -->
+<section class="brands-grid-section">
+    <div class="container">
+        <div class="brands-grid" id="brandsGrid">
+            @foreach (var brand in Model)
+            {
+                <div class="brand-card" data-country="@brand.Country" data-class="@brand.Class">
+                    <div class="brand-logo">
+                        @{
+                            var placeholderUrl = $"https://via.placeholder.com/120x60/333333/FFFFFF?text={Uri.EscapeDataString(brand.BrandName)}";
+                            var logoUrl = placeholderUrl;
+
+                            if (!string.IsNullOrEmpty(brand.LogoUrl))
+                            {
+                                if (brand.LogoUrl.StartsWith("/"))
+                                {
+                                    logoUrl = $"https://localhost:44347{brand.LogoUrl}"; // замените на ваш URL
+                                }
+                                else
+                                {
+                                    logoUrl = brand.LogoUrl;
+                                }
+                            }
+                        }
+
+                        <img src="@logoUrl"
+                             alt="@brand.BrandName"
+                             class="brand-logo-img"
+                             onerror="this.src='@placeholderUrl'; console.log('Failed to load logo: @brand.LogoUrl')"
+                             onload="console.log('Successfully loaded logo: @brand.LogoUrl')"/>
+                    </div>
+                    <h3>@brand.BrandName</h3>
+                    <p class="brand-country">
+                        @GetCountryFlag(brand.Country) @GetCountryName(brand.Country)
+                    </p>
+                    <p class="brand-description">@brand.Description</p>
+                    <div class="brand-stats">
+                        <span>от @FormatPrice(brand.MinPrice)</span>
+
+                    </div>
+                    <button class="brand-btn" onclick="navigateWithUrlFilterrr('@brand.BrandName')">
+                        Смотреть модели
+                    </button>
+                </div>
+            }
+        </div>
+
+
+    </div>
+</section>
+
+<!-- Популярные модели -->
+
+
+<script src="~/js/brands.js" asp-append-version="true"></script>
+
+<script>
+
+   // ИЛИ если у вас другой URL
+   function navigateWithUrlFilterrr(brandName) {
+       sessionStorage.setItem('selectedBrand', brandName);
+       window.location.href = '/'; // Явно указываем Home/Index
+   }
+       
+       
+      
+
+
+    function showBrandModels(brandName) {
+        // Редирект на страницу моделей выбранного бренда
+        window.location.href = `/brands/${brandName}/models`;
+    }
+    
+    // Функция для загрузки популярных моделей
+    async function loadPopularModels() {
+        try {
+            const response = await fetch('/api/popular-models');
+            const models = await response.json();
+            
+            const slider = document.getElementById('popularModels');
+            slider.innerHTML = models.map(model => `
+                <div class="model-card">
+                    <img src="/images/models/${model.image}" alt="${model.name}">
+                    <h4>${model.name}</h4>
+                    <p>от ${new Intl.NumberFormat('ru-RU').format(model.price)} ₽</p>
+                    <span class="model-tag">${model.tag}</span>
+                </div>
+            `).join('');
+        } catch (error) {
+            console.error('Error loading popular models:', error);
+        }
+    }
+    
+    // Загружаем популярные модели при загрузке страницы
+    document.addEventListener('DOMContentLoaded', loadPopularModels);
+</script>
+
+@functions {
+
+    private string GetCountryFlag(string country)
+    {
+        return country?.ToLower() switch
+        {
+            "germany" => "🇩🇪",
+            "japan" => "🇯🇵",
+            "korea" => "🇰🇷",
+            "usa" => "🇺🇸",
+            "france" => "🇫🇷",
+            "italy" => "🇮🇹",
+            "russia" => "🇷🇺",
+            "china" => "🇨🇳",
+            "czech" => "🇨🇿",
+            _ => "🌍"
+            };
+    }
+
+    private string GetCountryName(string country)
+    {
+        return country?.ToLower() switch
+        {
+            "germany" => "Германия",
+            "japan" => "Япония",
+            "korea" => "Корея",
+            "usa" => "США",
+            "france" => "Франция",
+            "italy" => "Италия",
+            "russia" => "Россия",
+            "china" => "Китай",
+            "czech" => "Чехия",
+            _ => "Международная"
+            };
+    }
+
+    private string FormatPrice(decimal price)
+    {
+        if (price >= 1000000)
+        {
+            return (price / 1000000).ToString("F1").Replace(".0", "") + " млн ₽";
+        }
+        return (price / 1000).ToString("F0") + " тыс ₽";
+    }
+
+}

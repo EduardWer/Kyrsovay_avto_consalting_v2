@@ -1,0 +1,365 @@
+﻿@using System.Security.Claims
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - Auto_shop_site</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+   
+</head>
+<body>
+<header>
+    <nav class="navbar">
+            <div class="nav-container">
+                <a href="/" class="logo">Auto<span>Market</span></a>
+                
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li><a asp-action="Brands" asp-controller="Home" class="nav-link">Марки</a></li>
+                   
+                    
+                    <li><a asp-controller="Home" asp-action="About" class="nav-link">О компании</a></li>
+                    <li><a asp-action="Contacts" asp-controller="Home" class="nav-link">Контакты</a></li>
+                </ul>
+                
+               
+               <div class="nav-actions">
+                   <div class="user-menu-container">
+                       <button class="btn btn-user" id="userMenuButton">
+                           👤
+                       </button>
+                       <div class="user-menu-dropdown" id="userMenu">
+                           <!-- Для неавторизованных пользователей -->
+                           @if (!User.Identity.IsAuthenticated)
+                           {
+                               <div class="user-menu-guest">
+                                   <a href="/Account/Login" class="menu-item">
+                                       <span class="menu-icon">🔑</span>
+                                       Войти
+                                   </a>
+                                   <a href="/Account/Register" class="menu-item">
+                                       <span class="menu-icon">📝</span>
+                                       Регистрация
+                                   </a>
+                               </div>
+                           }
+                           else
+                           {
+                               var rol = User.FindFirst(ClaimTypes.Role)?.Value;
+                               
+                               @if (rol == "dealer")
+                               {
+                                   <div class="user-menu-dealer">
+                                       <div class="user-info">
+                                           <div class="user-name">@User.Identity.Name</div>
+                                           <div class="user-role">Дилер</div>
+                                       </div>
+                                       <div class="menu-divider"></div>
+                                       
+                                       <a asp-controller="Dealer" asp-action="Index" class="menu-item">
+                                           <span class="menu-icon">🚗</span>
+                                           Управление авто
+                                       </a>
+                                       
+                                       
+                                       <div class="menu-divider"></div>
+                                       <a href="/Account/Profile" class="menu-item">
+                                           <span class="menu-icon">👤</span>
+                                           Профиль
+                                       </a>
+                                       <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form">
+                                           @Html.AntiForgeryToken()
+                                           <button type="submit" class="menu-item logout-btn">
+                                               <span class="menu-icon">🚪</span>
+                                               Выйти
+                                           </button>
+                                       </form>
+                                   </div>
+                               }
+                               else if (rol == "admin")
+                               {
+                                   <div class="user-menu-dealer">
+                                       <div class="user-info">
+                                           <div class="user-name">@User.Identity.Name</div>
+                                           <div class="user-role">Администратор</div>
+                                       </div>
+                                       <div class="menu-divider"></div>
+                                       
+                                       <a href="/Admin/Users" class="menu-item">
+                                           <span class="menu-icon">👥</span>
+                                           Пользователи
+                                       </a>
+                                       <a href="/Admin/Statistics" class="menu-item">
+                                           <span class="menu-icon">📈</span>
+                                           Статистика
+                                       </a>
+                                       <div class="menu-divider"></div>
+                                       <a href="/Account/Profile" class="menu-item">
+                                           <span class="menu-icon">👤</span>
+                                           Профиль
+                                       </a>
+                                       <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form">
+                                           @Html.AntiForgeryToken()
+                                           <button type="submit" class="menu-item logout-btn">
+                                               <span class="menu-icon">🚪</span>
+                                               Выйти
+                                           </button>
+                                       </form>
+                                   </div>
+                               }
+                               else
+                               {
+                                   <div class="user-menu-auth">
+                                       <div class="user-info">
+                                           <div class="user-name">@User.Identity.Name</div>
+                                           <div class="user-email">@User.FindFirst(ClaimTypes.Email)?.Value</div>
+                                       </div>
+                                       <div class="menu-divider"></div>
+                                       <a href="/Account/Profile" class="menu-item">
+                                           <span class="menu-icon">👤</span>
+                                           Мой профиль
+                                       </a>
+                                       <a href="/Favorites" class="menu-item">
+                                           <span class="menu-icon">❤️</span>
+                                           Избранное
+                                       </a>
+                                       
+                                       <div class="menu-divider"></div>
+                                       <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form">
+                                           @Html.AntiForgeryToken()
+                                           <button type="submit" class="menu-item logout-btn">
+                                               <span class="menu-icon">🚪</span>
+                                               Выйти
+                                           </button>
+                                       </form>
+                                   </div>
+                               }
+                           }
+                       </div>
+                   </div>
+               </div>
+               
+               <style>
+                   .user-menu-container {
+                       position: relative;
+                       display: inline-block;
+                   }
+               
+                   .btn-user {
+                       background: none;
+                       border: 2px solid #e0e0e0;
+                       border-radius: 50%;
+                       width: 40px;
+                       height: 40px;
+                       cursor: pointer;
+                       font-size: 16px;
+                       transition: all 0.3s ease;
+                       display: flex;
+                       align-items: center;
+                       justify-content: center;
+                   }
+               
+                   .btn-user:hover {
+                       border-color: #667eea;
+                       background-color: #f8f9fa;
+                   }
+               
+                   .user-menu-dropdown {
+                       display: none;
+                       position: absolute;
+                       right: 0;
+                       top: 100%;
+                       background: white;
+                       border: 1px solid #e0e0e0;
+                       border-radius: 8px;
+                       box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+                       min-width: 220px;
+                       z-index: 1000;
+                       margin-top: 5px;
+                   }
+               
+                   .user-menu-dropdown.show {
+                       display: block !important;
+                   }
+               
+                   .user-info {
+                       padding: 12px 16px;
+                       border-bottom: 1px solid #f0f0f0;
+                   }
+               
+                   .user-name {
+                       font-weight: 600;
+                       color: #333;
+                       font-size: 14px;
+                   }
+               
+                   .user-email {
+                       color: #666;
+                       font-size: 12px;
+                       margin-top: 2px;
+                   }
+               
+                   .user-role {
+                       color: #667eea;
+                       font-size: 12px;
+                       font-weight: 500;
+                       margin-top: 2px;
+                   }
+               
+                   .menu-item {
+                       display: flex;
+                       align-items: center;
+                       padding: 10px 16px;
+                       color: #333;
+                       text-decoration: none;
+                       transition: background-color 0.2s ease;
+                       border: none;
+                       background: none;
+                       width: 100%;
+                       text-align: left;
+                       cursor: pointer;
+                       font-size: 14px;
+                       font-family: inherit;
+                   }
+               
+                   .menu-item:hover {
+                       background-color: #f8f9fa;
+                   }
+               
+                   .menu-icon {
+                       margin-right: 10px;
+                       font-size: 14px;
+                       width: 16px;
+                       text-align: center;
+                   }
+               
+                   .menu-divider {
+                       height: 1px;
+                       background-color: #f0f0f0;
+                       margin: 4px 0;
+                   }
+               
+                   .logout-form {
+                       margin: 0;
+                   }
+               
+                   .logout-btn {
+                       color: #e74c3c;
+                       background: none;
+                       border: none;
+                       width: 100%;
+                       text-align: left;
+                       padding: 10px 16px;
+                       cursor: pointer;
+                       font-size: 14px;
+                       font-family: inherit;
+                       display: flex;
+                       align-items: center;
+                   }
+               
+                   .logout-btn:hover {
+                       background-color: #fdf2f2;
+                   }
+               </style>
+               
+               <script>
+                   document.addEventListener('DOMContentLoaded', function() {
+                       const userMenuButton = document.getElementById('userMenuButton');
+                       const userMenu = document.getElementById('userMenu');
+                       
+                       if (userMenuButton && userMenu) {
+                           userMenuButton.addEventListener('click', function(e) {
+                               e.stopPropagation();
+                               userMenu.classList.toggle('show');
+                           });
+                           
+                           document.addEventListener('click', function(e) {
+                               if (!userMenu.contains(e.target) && e.target !== userMenuButton) {
+                                   userMenu.classList.remove('show');
+                               }
+                           });
+                           
+                           document.querySelectorAll('.logout-btn').forEach(btn => {
+                               btn.addEventListener('click', function(e) {
+                                   if (!confirm('Вы уверены, что хотите выйти?')) {
+                                       e.preventDefault();
+                                   }
+                               });
+                           });
+                       }
+                   });
+               </script>
+               
+               
+               
+            </div>
+        </nav>
+</header>
+<div class="container">
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+</div>
+
+<footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>AutoMarket</h3>
+                <p>Крупнейшая площадка по продаже автомобилей в России. Более 100 000 предложений от частных лиц и дилеров.</p>
+                
+            </div>
+            
+            <div class="footer-section">
+                <h3>Покупателям</h3>
+                <ul class="footer-links">
+                    <li><a asp-action="Index" asp-controller="Home">Каталог автомобилей</a></li>
+                    <li><a href="/reviews">Отзывы владельцев</a></li>
+                    <li><a href="https://rutube.ru/channel/38863181/">Статьи и обзоры</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Наши социальные сети</h3>
+                <ul class="footer-links">
+                    
+                    <div class="social-links">
+                        <a href="#" aria-label="VKontakte">VK</a>
+                        <a href="#" aria-label="Telegram">TG</a>
+                        <a href="#" aria-label="YouTube">YT</a>
+                        <a href="#" aria-label="Instagram">IG</a>
+                        </div>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <div  class="contact-info">
+                    <p>📞 8 (800) 555-35-35</p>
+                    <p>✉️ info@automarket.ru</p>
+                    <p>🕒 Ежедневно с 9:00 до 21:00</p>
+                    <p>📍 Москва, ул. Автомобильная, 1</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; @DateTime.Now.Year AutoMarket. Все права защищены.</p>
+            <p>
+                <a href="/privacy">Политика конфиденциальности</a> | 
+                <a href="/terms">Пользовательское соглашение</a>
+            </p>
+        </div>
+    </footer>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

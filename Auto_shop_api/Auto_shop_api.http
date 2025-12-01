@@ -1,0 +1,7 @@
+http://localhost:5007
+
+GET {{Auto_shop_api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+
+

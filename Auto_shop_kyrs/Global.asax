@@ -1,0 +1,1 @@
+﻿<%@ Application Codebehind="Global.asax.cs" Inherits="Auto_shop_kyrs.MvcApplication" Language="C#" %>

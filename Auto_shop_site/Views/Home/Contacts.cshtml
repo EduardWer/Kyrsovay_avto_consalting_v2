@@ -1,0 +1,240 @@
+﻿@{
+    ViewData["Title"] = "Контакты";
+}
+
+
+    <link rel="stylesheet" href="~/css/contacts.css" asp-append-version="true"/>
+
+
+<!-- Hero Section -->
+<section class="contacts-hero">
+    <div class="container">
+        <h1>Наши контакты</h1>
+        <p>Свяжитесь с нами любым удобным способом</p>
+    </div>
+</section>
+
+<!-- Контактная информация -->
+<section class="contact-infoo">
+    <div class="container">
+        <div class="contact-grid">
+            <!-- Основная контактная информация -->
+            <div class="contact-card main-info">
+                <div class="contact-icon">📍</div>
+                <h3>Наш автосалон</h3>
+                <div class="contact-details">
+                    <p><strong>Адрес:</strong> Москва, ул. Автомобильная, 1</p>
+                    <p><strong>Телефон:</strong> 8 (800) 555-35-35</p>
+                    <p><strong>Email:</strong> info@automarket.ru</p>
+                    <p><strong>Режим работы:</strong> Ежедневно с 9:00 до 21:00</p>
+                </div>
+            </div>
+
+            <!-- Отдел продаж -->
+            <div class="contact-card">
+                <div class="contact-icon">🚗</div>
+                <h3>Отдел продаж</h3>
+                <div class="contact-details">
+                    <p><strong>Телефон:</strong> 8 (800) 555-35-36</p>
+                    <p><strong>Email:</strong> sales@automarket.ru</p>
+                    <p><strong>Менеджер:</strong> Мария Иванова</p>
+                    <p>Консультации по подбору автомобиля</p>
+                </div>
+            </div>
+
+            <!-- Сервисный центр -->
+            <div class="contact-card">
+                <div class="contact-icon">🔧</div>
+                <h3>Сервисный центр</h3>
+                <div class="contact-details">
+                    <p><strong>Телефон:</strong> 8 (800) 555-35-37</p>
+                    <p><strong>Email:</strong> service@automarket.ru</p>
+                    <p><strong>Режим работы:</strong> Пн-Сб: 8:00-20:00</p>
+                    <p>Запись на ТО и ремонт</p>
+                </div>
+            </div>
+
+            <!-- Отдел запчастей -->
+            <div class="contact-card">
+                <div class="contact-icon">⚙️</div>
+                <h3>Отдел запчастей</h3>
+                <div class="contact-details">
+                    <p><strong>Телефон:</strong> 8 (800) 555-35-38</p>
+                    <p><strong>Email:</strong> parts@automarket.ru</p>
+                    <p><strong>Режим работы:</strong> Пн-Пт: 9:00-18:00</p>
+                    <p>Оригинальные запчасти и аксессуары</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Карта и форма -->
+<section class="map-form-section">
+    <div class="container">
+        <div class="map-form-grid">
+            <!-- Активная карта -->
+            <div class="map-container">
+                <h3>Мы находимся здесь</h3>
+                <div class="map-wrapper">
+                    <iframe 
+                        src="https://yandex.ru/map-widget/v1/?um=constructor%3A8b9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c&amp;source=constructor" 
+                        width="100%" 
+                        height="400" 
+                        frameborder="0"
+                        style="border-radius: 10px;"
+                        allowfullscreen="true">
+                    </iframe>
+                </div>
+                <div class="transport-info">
+                    <h4>Как добраться:</h4>
+                    <ul>
+                        <li>🚇 Метро: ст. "Автозаводская" (5 мин пешком)</li>
+                        <li>🚌 Автобус: №123, 456 до ост. "Автосалон"</li>
+                        <li>🚗 Такси: указать адрес "ул. Автомобильная, 1"</li>
+                        <li>🚗 Парковка: бесплатная для клиентов (50 мест)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Форма обратной связи -->
+            <div class="form-container">
+                <h3>Обратная связь</h3>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Ваше имя *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Телефон *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Отдел</label>
+                        <select id="department" name="department">
+                            <option value="">Выберите отдел</option>
+                            <option value="sales">Отдел продаж</option>
+                            <option value="service">Сервисный центр</option>
+                            <option value="parts">Отдел запчастей</option>
+                            <option value="other">Другое</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Сообщение *</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Опишите ваш вопрос или интересующий автомобиль..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Отправить сообщение</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Дополнительная информация -->
+<section class="additional-info">
+    <div class="container">
+        <div class="info-grid">
+            <div class="info-card">
+                <h4>🚗 Тест-драйв</h4>
+                <p>Запишитесь на тест-драйв любого автомобиля из нашего каталога. Привезём автомобиль в удобное для вас место.</p>
+                <button class="info-btn" onclick="scrollToForm()">Записаться</button>
+            </div>
+
+            <div class="info-card">
+                <h4>💳 Кредитование</h4>
+                <p>Поможем оформить автокредит на выгодных условиях. Одобрение за 1 час. Первоначальный взнос от 10%.</p>
+                <button class="info-btn" onclick="scrollToForm()">Узнать условия</button>
+            </div>
+
+            <div class="info-card">
+                <h4>🔄 Трейд-ин</h4>
+                <p>Оценим ваш текущий автомобиль и предложим лучшие условия по обмену. Бесплатная оценка за 15 минут.</p>
+                <button class="info-btn" onclick="scrollToForm()">Оценить авто</button>
+            </div>
+
+            <div class="info-card">
+                <h4>🚚 Доставка</h4>
+                <p>Организуем доставку автомобиля в любой регион России. Полное сопровождение сделки "под ключ".</p>
+                <button class="info-btn" onclick="scrollToForm()">Рассчитать доставку</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Здесь будет отправка формы на сервер
+                    const formData = new FormData(contactForm);
+                    
+                    // Временное уведомление об успехе
+                    alert('Сообщение отправлено! Мы свяжемся с вами в ближайшее время.');
+                    contactForm.reset();
+                });
+
+                // Маска для телефона
+                const phoneInput = document.getElementById('phone');
+                if (phoneInput) {
+                    phoneInput.addEventListener('input', function(e) {
+                        let value = e.target.value.replace(/\D/g, '');
+                        if (value.length > 0) {
+                            value = value.match(/(\d{0,1})(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/);
+                            e.target.value = !value[2] ? value[1] : '+7 (' + value[2] + ') ' + value[3] + (value[4] ? '-' + value[4] : '') + (value[5] ? '-' + value[5] : '');
+                        }
+                    });
+                }
+            }
+
+            // Инициализация карт
+            initMaps();
+        });
+
+        function scrollToForm() {
+            document.querySelector('.form-container').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        function initMaps() {
+            // Здесь можно добавить JavaScript API для карт
+            // Например, Google Maps или Яндекс.Карты
+            console.log('Карты инициализированы');
+        }
+
+        // Функция для открытия в навигаторе
+        function openInNavigator() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    const destination = '55.7558,37.6173'; // Координаты автосалона
+                    
+                    // Открыть в Яндекс.Навигаторе
+                    window.open(`yandexnavi://build_route_on_map?lat_to=55.7558&lon_to=37.6173`);
+                    
+                    // Fallback для других навигаторов
+                    setTimeout(() => {
+                        window.open(`https://yandex.ru/maps/213/moscow/?rtext=${lat},${lng}~55.7558,37.6173&rtt=auto`);
+                    }, 500);
+                });
+            } else {
+                window.open('https://yandex.ru/maps/213/moscow/?ll=37.6173,55.7558&z=15');
+            }
+        }
+    </script>
+}
